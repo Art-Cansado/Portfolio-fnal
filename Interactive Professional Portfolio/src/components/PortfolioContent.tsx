@@ -818,6 +818,20 @@ export function ProjetosSection({
 }: {
   onProjectOpen: (id: ProjectId) => void;
 }) {
+  // Guarda o texto digitado para filtrar os projetos na tela.
+  const [searchTerm, setSearchTerm] = useState("");
+
+  // Compara a busca com o nome, a descrição curta e as tags de cada projeto.
+  const filteredProjects = PROJECTS.filter((project) => {
+    const searchableText = [
+      project.name,
+      project.tagline,
+      ...project.tags,
+    ].join(" ").toLowerCase();
+
+    return searchableText.includes(searchTerm.trim().toLowerCase());
+  });
+
   return (
     <section
       id="projetos"
@@ -856,7 +870,7 @@ export function ProjetosSection({
             fontFamily: "'Outfit', sans-serif",
             fontSize: "0.95rem",
             color: "var(--muted-dim)",
-            marginBottom: "4rem",
+            marginBottom: "2rem",
             maxWidth: 480,
             lineHeight: 1.7,
           }}
@@ -864,21 +878,81 @@ export function ProjetosSection({
           Projetos que refletem minha trajetória — da ideia ao produto funcional.
         </p>
 
-        <div
+        <label
+          htmlFor="project-search"
           style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 440px), 1fr))",
-            gap: "1.5rem",
+            display: "block",
+            fontFamily: "'Outfit', sans-serif",
+            fontSize: "0.85rem",
+            color: "var(--muted)",
+            marginBottom: "0.5rem",
           }}
         >
-          {PROJECTS.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              onClick={() => onProjectOpen(project.id)}
-            />
-          ))}
-        </div>
+          Buscar por projeto ou tecnologia
+        </label>
+        <input
+          id="project-search"
+          type="search"
+          value={searchTerm}
+          onChange={(event) => setSearchTerm(event.target.value)}
+          placeholder="Ex.: AquaAlert, mapas, dados..."
+          style={{
+            width: "100%",
+            maxWidth: 420,
+            boxSizing: "border-box",
+            padding: "0.8rem 1rem",
+            marginBottom: "2rem",
+            color: "var(--text)",
+            background: "var(--panel)",
+            border: "1px solid var(--line)",
+            borderRadius: 6,
+            font: "inherit",
+            outlineColor: "#e63946",
+          }}
+        />
+        <p
+          aria-live="polite"
+          style={{
+            fontFamily: "'JetBrains Mono', monospace",
+            fontSize: "0.72rem",
+            color: "var(--muted-dark)",
+            marginBottom: "1rem",
+          }}
+        >
+          {filteredProjects.length} {filteredProjects.length === 1 ? "projeto encontrado" : "projetos encontrados"}
+        </p>
+
+        {filteredProjects.length > 0 ? (
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 440px), 1fr))",
+              gap: "1.5rem",
+            }}
+          >
+            {filteredProjects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                onClick={() => onProjectOpen(project.id)}
+              />
+            ))}
+          </div>
+        ) : (
+          <p
+            role="status"
+            style={{
+              padding: "1.5rem",
+              color: "var(--muted)",
+              background: "var(--panel)",
+              border: "1px solid var(--line-subtle)",
+              borderRadius: 8,
+              fontFamily: "'Outfit', sans-serif",
+            }}
+          >
+            Nenhum projeto encontrado. Tente buscar pelo nome ou por uma tecnologia.
+          </p>
+        )}
       </div>
     </section>
   );
