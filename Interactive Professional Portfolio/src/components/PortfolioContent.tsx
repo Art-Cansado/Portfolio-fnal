@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 // ─── Types ───────────────────────────────────────────────────────────────────
 
-export type Section = "home" | "sobre" | "skills" | "projetos" | "github" | "contato";
+export type Section = "home" | "sobre" | "skills" | "projetos" | "contato";
 export type ProjectId = "manual-sobrevivencia-ceuma" | "aqualert" | "adequa" | "portops";
 
 interface Project {
@@ -80,42 +80,26 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-const SKILLS = {
-  Frontend: [
-    { name: "HTML", level: 90, desc: "Estrutura semântica, acessibilidade e boas práticas." },
-    { name: "CSS", level: 85, desc: "Layouts responsivos, animações e design system." },
-    { name: "JavaScript", level: 80, desc: "ES6+, manipulação do DOM e lógica de aplicação." },
-    { name: "React", level: 75, desc: "Componentes, hooks, estado e React Router." },
-  ],
-  Backend: [
-    { name: "Python", level: 78, desc: "Scripts, automações, APIs e análise de dados." },
-    { name: "Java", level: 65, desc: "POO, estruturas de dados e aplicações desktop." },
-    { name: "Node.js", level: 70, desc: "APIs REST, middleware e integração com banco." },
-  ],
-  Banco: [
-    { name: "MySQL", level: 72, desc: "Modelagem relacional, queries e stored procedures." },
-    { name: "PostgreSQL", level: 65, desc: "Banco de dados avançado com suporte a JSON." },
-  ],
-  Ferramentas: [
-    { name: "Git", level: 82, desc: "Versionamento, branches e resolução de conflitos." },
-    { name: "GitHub", level: 80, desc: "Pull requests, CI/CD e colaboração em projetos." },
-    { name: "Figma", level: 68, desc: "Prototipagem, design de interfaces e UX." },
-  ],
-};
-
-const SKILL_COLORS: Record<string, string> = {
-  Frontend: "#e63946",
-  Backend: "#c77dff",
-  Banco: "#4cc9f0",
-  Ferramentas: "#f4a261",
-};
+const SKILLS = [
+  { name: "HTML", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg", color: "#E34F26" },
+  { name: "CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg", color: "#1572B6" },
+  { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg", color: "#F7DF1E" },
+  { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg", color: "#61DAFB" },
+  { name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg", color: "#3776AB" },
+  { name: "Java", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg", color: "#ED8B00" },
+  { name: "Node.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg", color: "#339933" },
+  { name: "MySQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg", color: "#4479A1" },
+  { name: "PostgreSQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg", color: "#4169E1" },
+  { name: "Git", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg", color: "#F05032" },
+  { name: "GitHub", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg", color: "#FFFFFF" },
+  { name: "Figma", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg", color: "#F24E1E" },
+];
 
 const NAV_LINKS: { label: string; id: Section }[] = [
   { label: "Home", id: "home" },
   { label: "Sobre", id: "sobre" },
   { label: "Skills", id: "skills" },
   { label: "Projetos", id: "projetos" },
-  { label: "GitHub", id: "github" },
   { label: "Contato", id: "contato" },
 ];
 
@@ -723,8 +707,6 @@ function AboutCard({ icon, title, desc }: { icon: string; title: string; desc: s
 }
 
 export function SkillsSection() {
-  const [activeSkill, setActiveSkill] = useState<string | null>(null);
-
   return (
     <section
       id="skills"
@@ -764,156 +746,70 @@ export function SkillsSection() {
             fontFamily: "'Outfit', sans-serif",
             fontSize: "0.95rem",
             color: "var(--muted-dim)",
-            marginBottom: "4rem",
+            marginBottom: "3rem",
             maxWidth: 500,
             lineHeight: 1.7,
           }}
         >
-          Clique em qualquer skill para saber mais sobre meu nível e experiência com cada tecnologia.
+          Tecnologias e ferramentas que uso nos meus projetos.
         </p>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: "3rem" }}>
-          {Object.entries(SKILLS).map(([category, skills]) => (
-            <div key={category}>
+        <div className="mx-auto grid w-full max-w-5xl grid-cols-4 gap-x-3 gap-y-8 sm:grid-cols-5 sm:gap-x-6 md:grid-cols-6 lg:grid-cols-8">
+          {SKILLS.map((skill) => (
+            <div
+              key={skill.name}
+              title={skill.name}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: "0.65rem",
+                minWidth: 0,
+              }}
+            >
               <div
                 style={{
+                  width: "clamp(3.75rem, 9vw, 5rem)",
+                  height: "clamp(3.75rem, 9vw, 5rem)",
+                  borderRadius: "50%",
                   display: "flex",
                   alignItems: "center",
-                  gap: "0.75rem",
-                  marginBottom: "1.25rem",
+                  justifyContent: "center",
+                  background: "rgba(255, 255, 255, 0.07)",
+                  border: "7px solid rgba(255, 255, 255, 0.035)",
+                  boxShadow: `0 8px 24px rgba(0, 0, 0, 0.22), 0 0 18px ${skill.color}22`,
                 }}
               >
-                <div
+                <img
+                  src={skill.icon}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
                   style={{
-                    width: 12,
-                    height: 12,
-                    borderRadius: "50%",
-                    background: SKILL_COLORS[category],
+                    width: "2.3rem",
+                    height: "2.3rem",
+                    objectFit: "contain",
+                    filter: skill.name === "GitHub" ? "brightness(0) invert(1)" : undefined,
                   }}
                 />
-                <span
-                  style={{
-                    fontFamily: "'Exo 2', sans-serif",
-                    fontWeight: 600,
-                    fontSize: "0.9rem",
-                    color: "var(--muted)",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  {category}
-                </span>
               </div>
-
-              <div
+              <span
                 style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
-                  gap: "1rem",
+                  width: "100%",
+                  color: "var(--muted-dim)",
+                  fontFamily: "'Outfit', sans-serif",
+                  fontSize: "0.72rem",
+                  lineHeight: 1.2,
+                  textAlign: "center",
+                  whiteSpace: "nowrap",
                 }}
               >
-                {skills.map((skill) => (
-                  <SkillCard
-                    key={skill.name}
-                    skill={skill}
-                    color={SKILL_COLORS[category]}
-                    isActive={activeSkill === skill.name}
-                    onToggle={() =>
-                      setActiveSkill(activeSkill === skill.name ? null : skill.name)
-                    }
-                  />
-                ))}
-              </div>
+                {skill.name}
+              </span>
             </div>
           ))}
         </div>
       </div>
     </section>
-  );
-}
-
-function SkillCard({
-  skill,
-  color,
-  isActive,
-  onToggle,
-}: {
-  skill: { name: string; level: number; desc: string };
-  color: string;
-  isActive: boolean;
-  onToggle: () => void;
-}) {
-  const [hovered, setHovered] = useState(false);
-
-  return (
-    <div
-      onClick={onToggle}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={{
-        background: isActive ? "#151515" : "var(--panel)",
-        border: `1px solid ${isActive ? color : hovered ? "#2a2a2a" : "var(--line-subtle)"}`,
-        borderRadius: "8px",
-        padding: "1.25rem",
-        cursor: "pointer",
-        transition: "all 0.25s ease",
-        transform: hovered && !isActive ? "translateY(-2px)" : "translateY(0)",
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: isActive ? "0.875rem" : "0.75rem",
-        }}
-      >
-        <span
-          style={{
-            fontFamily: "'Exo 2', sans-serif",
-            fontWeight: 700,
-            fontSize: "0.95rem",
-            color: isActive ? color : "var(--text)",
-            transition: "color 0.2s",
-          }}
-        >
-          {skill.name}
-        </span>
-      </div>
-
-      <div
-        style={{
-          height: 2,
-          background: "var(--line-subtle)",
-          borderRadius: 1,
-          overflow: "hidden",
-        }}
-      >
-        <div
-          style={{
-            height: "100%",
-            width: `${skill.level}%`,
-            background: isActive ? color : "#2a2a2a",
-            borderRadius: 1,
-            transition: "all 0.4s ease",
-          }}
-        />
-      </div>
-
-      {isActive && (
-        <p
-          style={{
-            fontFamily: "'Outfit', sans-serif",
-            fontSize: "0.8rem",
-            color: "var(--muted)",
-            lineHeight: 1.6,
-            marginTop: "0.875rem",
-          }}
-        >
-          {skill.desc}
-        </p>
-      )}
-    </div>
   );
 }
 
