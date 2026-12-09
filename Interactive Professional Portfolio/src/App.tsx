@@ -6,7 +6,6 @@ import Skills from "./pages/Skills";
 import Projects from "./pages/Projects";
 import ProjectDetail from "./pages/ProjectDetail";
 import Contact from "./pages/Contact";
-import GitHub from "./pages/GitHub";
 
 export default function App() {
   return <Routes><Route element={<Layout />}>
@@ -16,7 +15,6 @@ export default function App() {
     <Route path="projetos" element={<Projects />} />
     <Route path="projetos/:id" element={<ProjectDetail />} />
     <Route path="contato" element={<Contact />} />
-    <Route path="github" element={<GitHub />} />
     <Route path="*" element={<Home />} />
   </Route></Routes>;
 }
