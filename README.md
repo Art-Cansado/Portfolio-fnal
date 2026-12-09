@@ -5,7 +5,7 @@ Portfólio profissional desenvolvido a partir do visual original do Figma Make, 
 ## Acesso
 
 - Código: https://github.com/Art-Cansado/Portfolio-fnal
-- Deploy: será acrescentado após a publicação desta versão.
+- Deploy: https://portfolio-fnal.vercel.app
 
 ## Tecnologias e recursos
 
@@ -54,7 +54,7 @@ Configure a raiz do projeto na Vercel como `Interactive Professional Portfolio`,
 
 ## Capturas
 
-As capturas de desktop e celular ainda precisam ser incluídas após a verificação visual da versão publicada.
+O site foi conferido em navegador no desktop. As capturas de desktop e celular ainda não foram incluídas neste repositório.
 
 ## Reflexões
 

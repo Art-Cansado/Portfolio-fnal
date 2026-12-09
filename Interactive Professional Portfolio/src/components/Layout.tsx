@@ -8,7 +8,7 @@ export default function Layout() {
   const { pathname } = useLocation();
   const { theme, toggleTheme } = useTheme();
   const active = (pathname.split("/")[1] || "home") as Section;
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   return <div style={{ background: "var(--bg)", minHeight: "100vh", color: "var(--text)" }}>
     <Navbar active={active} onNav={section => navigate(section === "home" ? "/" : `/${section}`)} onProjectClose={() => navigate("/projetos")} showBack={pathname.startsWith("/projetos/")} />
     <button type="button" className="theme-switch" onClick={toggleTheme} aria-label={`Ativar tema ${theme === "dark" ? "claro" : "escuro"}`}>

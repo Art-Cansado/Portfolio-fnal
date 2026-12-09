@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import manualSobrevivenciaImage from "../assets/manual-sobrevivencia-ceuma.png";
+const manualSobrevivenciaImage = "https://raw.githubusercontent.com/Art-Cansado/Portfolio-fnal/main/Interactive%20Professional%20Portfolio/src/assets/manual-sobrevivencia-ceuma.png";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
