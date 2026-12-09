@@ -1,28 +1,58 @@
 @import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 @import 'tailwindcss';
 
-@theme {
+:root {
+  color-scheme: dark;
+  --bg: #090909;
+  --panel: #111111;
+  --panel-alt: #0d0d0d;
+  --surface: #181818;
+  --line: #222222;
+  --line-subtle: #1a1a1a;
+  --text: #f0f0f0;
+  --muted: #888888;
+  --muted-dim: #555555;
+  --muted-dark: #333333;
+  --header: rgba(9,9,9,.95);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f7f6f4;
+  --panel: #ffffff;
+  --panel-alt: #eeedeb;
+  --surface: #f0eeed;
+  --line: #d2d0cf;
+  --line-subtle: #e3e1df;
+  --text: #171719;
+  --muted: #515158;
+  --muted-dim: #67676e;
+  --muted-dark: #77777e;
+  --header: rgba(247,246,244,.95);
+}
+
+@theme inline {
   --font-display: 'Exo 2', sans-serif;
   --font-body: 'Outfit', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --color-bg: #090909;
-  --color-surface: #111111;
-  --color-surface-2: #181818;
-  --color-border: #222222;
-  --color-border-subtle: #1a1a1a;
+  --color-bg: var(--bg);
+  --color-surface: var(--panel);
+  --color-surface-2: var(--surface);
+  --color-border: var(--line);
+  --color-border-subtle: var(--line-subtle);
   --color-accent: #e63946;
   --color-accent-dim: #c1121f;
-  --color-text: #f0f0f0;
-  --color-muted: #888888;
-  --color-muted-dim: #555555;
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-muted-dim: var(--muted-dim);
 }
 
 html,
 body,
 #root {
   height: 100%;
-  background-color: #090909;
+  background-color: var(--bg);
 }
 
 * {
@@ -31,8 +61,8 @@ body,
 
 body {
   font-family: 'Outfit', sans-serif;
-  color: #f0f0f0;
-  background-color: #090909;
+  color: var(--text);
+  background-color: var(--bg);
 }
 
 ::-webkit-scrollbar {
@@ -55,3 +85,15 @@ body {
 html {
   scroll-behavior: smooth;
 }
+
+.project-cover-art { width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden; }
+.project-cover-art span { font: 900 clamp(2.5rem, 8vw, 6rem) 'Exo 2', sans-serif; letter-spacing: -.06em; color: rgba(255,255,255,.3); transform: rotate(-8deg); white-space: nowrap; }
+.theme-switch { position: fixed; z-index: 1100; right: 1rem; bottom: 1rem; border: 1px solid var(--line); border-radius: 6px; padding: .7rem 1rem; background: var(--panel); color: var(--text); cursor: pointer; font: 600 .75rem 'JetBrains Mono', monospace; }
+.theme-switch:hover { border-color: #e63946; }
+.not-found { min-height: 70vh; padding: 10rem 2rem; font: 700 2rem 'Exo 2', sans-serif; }
+@media (max-width: 760px) {
+  .nav-links { gap: .7rem !important; max-width: 72vw; overflow-x: auto; }
+  .nav-links button { font-size: .7rem !important; white-space: nowrap; }
+  #sobre, #skills, #projetos, #contato { padding: 6rem 1.25rem !important; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
