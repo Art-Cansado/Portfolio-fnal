@@ -879,16 +879,6 @@ function SkillCard({
         >
           {skill.name}
         </span>
-        <span
-          style={{
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: "0.7rem",
-            color: isActive ? color : "var(--muted-dim)",
-            transition: "color 0.2s",
-          }}
-        >
-          {skill.level}%
-        </span>
       </div>
 
       <div
