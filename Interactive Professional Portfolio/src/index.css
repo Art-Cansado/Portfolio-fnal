@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Exo 2', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-bg: #090909;
+  --color-surface: #111111;
+  --color-surface-2: #181818;
+  --color-border: #222222;
+  --color-border-subtle: #1a1a1a;
+  --color-accent: #e63946;
+  --color-accent-dim: #c1121f;
+  --color-text: #f0f0f0;
+  --color-muted: #888888;
+  --color-muted-dim: #555555;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: #090909;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  color: #f0f0f0;
+  background-color: #090909;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e63946;
+}
+
+html {
+  scroll-behavior: smooth;
+}
