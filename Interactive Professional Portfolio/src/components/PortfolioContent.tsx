@@ -1039,7 +1039,7 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
             transform: hovered ? "scale(1.05)" : "scale(1)",
             filter: "brightness(0.6)",
           }}
-        /> : <div aria-hidden="true" className="project-cover-art" style={{ background: `radial-gradient(circle at 75% 25%, ${project.cover}, #111 75%)` }}><span>{project.name}</span></div>}
+        /> : <div aria-hidden="true" className="project-cover-art" style={{ background: `radial-gradient(circle at 75% 25%, ${project.cover}, #111 75%)` }}></div>}
         <div
           style={{
             position: "absolute",
@@ -1270,7 +1270,7 @@ export function ProjectPage({ project, onBack }: { project: Project; onBack: () 
             objectFit: "cover",
             filter: "brightness(0.4)",
           }}
-        /> : <div aria-hidden="true" className="project-cover-art" style={{ background: `radial-gradient(circle at 70% 30%, ${project.cover}, #111 75%)` }}><span>{project.name}</span></div>}
+        /> : <div aria-hidden="true" className="project-cover-art" style={{ background: `radial-gradient(circle at 70% 30%, ${project.cover}, #111 75%)` }}></div>}
         <div
           style={{
             position: "absolute",
