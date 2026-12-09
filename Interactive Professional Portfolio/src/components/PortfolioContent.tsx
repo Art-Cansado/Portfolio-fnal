@@ -1,6 +1,4 @@
 import { useState, useEffect } from "react";
-const manualSobrevivenciaImage = "https://raw.githubusercontent.com/Art-Cansado/Portfolio-fnal/main/Interactive%20Professional%20Portfolio/src/assets/manual-sobrevivencia-ceuma.png";
-
 // ─── Types ───────────────────────────────────────────────────────────────────
 
 export type Section = "home" | "sobre" | "skills" | "projetos" | "github" | "contato";
@@ -25,11 +23,10 @@ interface Project {
 export const PROJECTS: Project[] = [
   {
     id: "manual-sobrevivencia-ceuma",
-    name: "Manual de Sobrevivência do Aluno da CEUMA",
+    name: "Manual de Sobrevivência do Aluno",
     tagline: "Um guia feito por alunos para novos alunos",
     summary:
       "Criamos este guia em grupo para ajudar quem está chegando à CEUMA a encontrar salas, conhecer os laboratórios e descobrir qual setor procurar quando precisa de ajuda.",
-    image: manualSobrevivenciaImage,
     cover: "#2a1015",
     tags: ["HTML", "CSS", "JavaScript"],
     problem:
