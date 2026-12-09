@@ -54,7 +54,13 @@ Configure a raiz do projeto na Vercel como `Interactive Professional Portfolio`,
 
 ## Capturas
 
-O site foi conferido em navegador no desktop. As capturas de desktop e celular ainda não foram incluídas neste repositório.
+**Desktop — página inicial**
+
+![Página inicial do portfólio no desktop](docs/desktop.png)
+
+**Celular — detalhes do Aqualert**
+
+![Detalhes do projeto Aqualert no celular](docs/mobile.png)
 
 ## Reflexões
 
