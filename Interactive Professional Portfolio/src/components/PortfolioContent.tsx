@@ -351,7 +351,7 @@ export function HomeSection({ onNav }: { onNav: (s: Section) => void }) {
           position: "absolute",
           inset: 0,
           backgroundImage:
-            "linear-gradient(rgba(230,57,70,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(230,57,70,0.04) 1px, transparent 1px)",
+            "linear-gradient(rgba(230,57,70,0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(230,57,70,0.055) 1px, transparent 1px)",
           backgroundSize: "60px 60px",
           pointerEvents: "none",
         }}
@@ -366,7 +366,7 @@ export function HomeSection({ onNav }: { onNav: (s: Section) => void }) {
           width: 600,
           height: 600,
           background:
-            "radial-gradient(circle, rgba(230,57,70,0.08) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(230,57,70,0.14) 0%, transparent 70%)",
           pointerEvents: "none",
         }}
       />
@@ -435,7 +435,7 @@ export function HomeSection({ onNav }: { onNav: (s: Section) => void }) {
           style={{
             fontFamily: "'Outfit', sans-serif",
             fontSize: "1.05rem",
-            color: "var(--muted-dim)",
+            color: "var(--muted)",
             maxWidth: 480,
             lineHeight: 1.7,
             marginBottom: "3rem",
@@ -451,33 +451,22 @@ export function HomeSection({ onNav }: { onNav: (s: Section) => void }) {
           </AccentButton>
         </div>
 
-        <div
-          style={{
-            position: "absolute",
-            right: 0,
-            top: "50%",
-            transform: "translateY(-50%)",
-            display: "flex",
-            flexDirection: "column",
-            gap: "1rem",
-            alignItems: "flex-end",
-          }}
-        >
-          {["React", "Node.js", "Python", "PostgreSQL"].map((tech, i) => (
-            <div
-              key={tech}
-              style={{
-                fontFamily: "'JetBrains Mono', monospace",
-                fontSize: "0.75rem",
-                color: "#2a2a2a",
-                letterSpacing: "0.1em",
-                opacity: 1 - i * 0.15,
-                fontWeight: 500,
-              }}
-            >
-              {tech}
-            </div>
-          ))}
+        <div className="home-tech-panel">
+          <span className="home-tech-heading">TECNOLOGIAS EM FOCO</span>
+          <div className="home-tech-grid">
+            {["React", "Node.js", "Python", "PostgreSQL"].map((tech) => (
+              <button
+                key={tech}
+                type="button"
+                className="home-tech-chip"
+                onClick={() => onNav("skills")}
+                aria-label={`Ver skills: ${tech}`}
+              >
+                {tech}<span aria-hidden="true">↗</span>
+              </button>
+            ))}
+          </div>
+          <p className="home-tech-hint">Clique em uma tecnologia para explorar as skills.</p>
         </div>
       </div>
 
@@ -757,6 +746,7 @@ export function SkillsSection() {
           {SKILLS.map((skill) => (
             <div
               key={skill.name}
+              className="skill-item"
               title={skill.name}
               style={{
                 display: "flex",
@@ -823,10 +813,11 @@ export function ProjetosSection({
 
   // Compara a busca com o nome, a descrição curta e as tags de cada projeto.
   const filteredProjects = PROJECTS.filter((project) => {
+    // Todos os projetos são buscados pelo nome; termos de tecnologia ficam apenas no AquaAlert.
     const searchableText = [
       project.name,
       project.tagline,
-      ...project.tags,
+      ...(project.id === "aqualert" ? project.tags : []),
     ].join(" ").toLowerCase();
 
     return searchableText.includes(searchTerm.trim().toLowerCase());
@@ -1073,6 +1064,19 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
 }
 
 export function ContatoSection() {
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  // Copia o endereço para a pessoa colar onde preferir.
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("arthursarges5@gmail.com");
+      setEmailCopied(true);
+      window.setTimeout(() => setEmailCopied(false), 2500);
+    } catch {
+      setEmailCopied(false);
+    }
+  };
+
   return (
     <section
       id="contato"
@@ -1172,7 +1176,8 @@ export function ContatoSection() {
             </a>
 
             <a
-              href="mailto:arthursarges5@gmail.com"
+              href="mailto:arthursarges5@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio"
+              aria-label="Enviar e-mail para Arthur"
               style={{ textDecoration: "none" }}
             >
               <div
@@ -1196,7 +1201,33 @@ export function ContatoSection() {
                 ✉ E-mail
               </div>
             </a>
+
+            <button
+              type="button"
+              onClick={copyEmail}
+              aria-label="Copiar endereço de e-mail"
+              style={{
+                fontFamily: "'Exo 2', sans-serif",
+                fontWeight: 600,
+                fontSize: "0.875rem",
+                letterSpacing: "0.05em",
+                textTransform: "uppercase",
+                padding: "12px 28px",
+                borderRadius: "6px",
+                cursor: "pointer",
+                background: "transparent",
+                color: "var(--text)",
+                border: "1px solid var(--line)",
+              }}
+            >
+              {emailCopied ? "✓ E-mail copiado" : "⧉ Copiar e-mail"}
+            </button>
           </div>
+          {emailCopied && (
+            <p role="status" style={{ color: "var(--muted)", fontFamily: "'Outfit', sans-serif" }}>
+              arthursarges5@gmail.com copiado para a área de transferência.
+            </p>
+          )}
         </div>
       </div>
     </section>
