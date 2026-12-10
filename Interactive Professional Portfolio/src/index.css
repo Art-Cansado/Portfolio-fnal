@@ -99,12 +99,46 @@ html {
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* Destaques clicáveis da Home e efeito simples para as skills. */
-.home-tech-panel {
+.home-side-panel {
   position: absolute;
   right: 0;
   top: 50%;
   transform: translateY(-50%);
   width: min(100%, 320px);
+  display: grid;
+  gap: 1rem;
+}
+
+.home-portrait {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 1.25rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  text-align: center;
+}
+
+.home-portrait img {
+  width: 150px;
+  height: 150px;
+  border: 2px solid #e63946;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 8px 28px rgba(230, 57, 70, 0.14);
+}
+
+.home-portrait figcaption {
+  max-width: 240px;
+  color: var(--muted);
+  font: 0.85rem/1.45 'Outfit', sans-serif;
+}
+
+.home-tech-panel {
+  width: 100%;
   padding: 1.5rem;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -166,8 +200,13 @@ html {
   filter: brightness(1.25);
 }
 
-@media (max-width: 760px) {
-  .home-tech-panel {
+@media (max-width: 960px) {
+  #home {
+    padding-top: 7rem !important;
+    padding-bottom: 6rem !important;
+  }
+
+  .home-side-panel {
     position: static;
     transform: none;
     width: 100%;

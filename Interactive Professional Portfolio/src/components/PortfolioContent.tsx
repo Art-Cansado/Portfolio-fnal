@@ -453,22 +453,34 @@ export function HomeSection({ onNav }: { onNav: (s: Section) => void }) {
           </AccentButton>
         </div>
 
-        <div className="home-tech-panel">
-          <span className="home-tech-heading">TECNOLOGIAS EM FOCO</span>
-          <div className="home-tech-grid">
-            {["JavaScript", "Python", "HTML", "CSS"].map((tech) => (
-              <button
-                key={tech}
-                type="button"
-                className="home-tech-chip"
-                onClick={() => onNav("skills")}
-                aria-label={`Ver skills: ${tech}`}
-              >
-                {tech}<span aria-hidden="true">↗</span>
-              </button>
-            ))}
+        <div className="home-side-panel">
+          <figure className="home-portrait">
+            <img
+              src="https://raw.githubusercontent.com/Art-Cansado/Portfolio-fnal/main/Interactive%20Professional%20Portfolio/src/assets/arthur-retrato.png"
+              alt="Retrato de Arthur"
+              width="150"
+              height="150"
+            />
+            <figcaption>Estudante de Engenharia da Computação na CEUMA.</figcaption>
+          </figure>
+
+          <div className="home-tech-panel">
+            <span className="home-tech-heading">TECNOLOGIAS EM FOCO</span>
+            <div className="home-tech-grid">
+              {["JavaScript", "Python", "HTML", "CSS"].map((tech) => (
+                <button
+                  key={tech}
+                  type="button"
+                  className="home-tech-chip"
+                  onClick={() => onNav("skills")}
+                  aria-label={`Ver skills: ${tech}`}
+                >
+                  {tech}<span aria-hidden="true">↗</span>
+                </button>
+              ))}
+            </div>
+            <p className="home-tech-hint">Clique em uma tecnologia para explorar as skills.</p>
           </div>
-          <p className="home-tech-hint">Clique em uma tecnologia para explorar as skills.</p>
         </div>
       </div>
 
