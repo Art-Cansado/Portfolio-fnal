@@ -831,8 +831,8 @@ export function ProjetosSection({
     <section
       id="projetos"
       style={{
-        minHeight: "100vh",
-        padding: "6rem 2rem 2.5rem",
+        minHeight: "calc(100vh - 83px)",
+        padding: "4.5rem 2rem 1.25rem",
       }}
     >
       <div style={{ maxWidth: 1200, margin: "0 auto" }}>
@@ -865,7 +865,7 @@ export function ProjetosSection({
             fontFamily: "'Outfit', sans-serif",
             fontSize: "0.95rem",
             color: "var(--muted-dim)",
-            marginBottom: "1rem",
+            marginBottom: "0.5rem",
             maxWidth: 480,
             lineHeight: 1.7,
           }}
@@ -896,7 +896,7 @@ export function ProjetosSection({
             maxWidth: 420,
             boxSizing: "border-box",
             padding: "0.8rem 1rem",
-            marginBottom: "1rem",
+            marginBottom: "0.5rem",
             color: "var(--text)",
             background: "var(--panel)",
             border: "1px solid var(--line)",
@@ -948,7 +948,7 @@ export function ProjetosSection({
             Nenhum projeto encontrado. Tente buscar pelo nome do projeto.
           </p>
         )}
-        <div style={{ display: "flex", justifyContent: "center", marginTop: "1.5rem" }}>
+        <div style={{ display: "flex", justifyContent: "center", marginTop: "1rem" }}>
           <AccentButton onClick={onContact} compact>Entre em contato →</AccentButton>
         </div>
       </div>
@@ -980,7 +980,7 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
     >
       <div
         style={{
-          height: 108,
+          height: 86,
           overflow: "hidden",
           position: "relative",
           background: "var(--surface)",
