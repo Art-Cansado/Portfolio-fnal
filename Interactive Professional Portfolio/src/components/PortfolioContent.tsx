@@ -454,7 +454,7 @@ export function HomeSection({ onNav }: { onNav: (s: Section) => void }) {
         <div className="home-tech-panel">
           <span className="home-tech-heading">TECNOLOGIAS EM FOCO</span>
           <div className="home-tech-grid">
-            {["React", "Node.js", "Python", "PostgreSQL"].map((tech) => (
+            {["JavaScript", "Python", "HTML", "CSS"].map((tech) => (
               <button
                 key={tech}
                 type="button"
@@ -813,14 +813,8 @@ export function ProjetosSection({
 
   // Compara a busca com o nome, a descrição curta e as tags de cada projeto.
   const filteredProjects = PROJECTS.filter((project) => {
-    // Todos os projetos são buscados pelo nome; termos de tecnologia ficam apenas no AquaAlert.
-    const searchableText = [
-      project.name,
-      project.tagline,
-      ...(project.id === "aqualert" ? project.tags : []),
-    ].join(" ").toLowerCase();
-
-    return searchableText.includes(searchTerm.trim().toLowerCase());
+    // A busca compara apenas o nome dos projetos.
+    return project.name.toLowerCase().includes(searchTerm.trim().toLowerCase());
   });
 
   return (
@@ -879,14 +873,14 @@ export function ProjetosSection({
             marginBottom: "0.5rem",
           }}
         >
-          Buscar por projeto ou tecnologia
+          Buscar por projeto
         </label>
         <input
           id="project-search"
           type="search"
           value={searchTerm}
           onChange={(event) => setSearchTerm(event.target.value)}
-          placeholder="Ex.: AquaAlert, mapas, dados..."
+          placeholder="Pesquise pelo projeto..."
           style={{
             width: "100%",
             maxWidth: 420,
@@ -941,7 +935,7 @@ export function ProjetosSection({
               fontFamily: "'Outfit', sans-serif",
             }}
           >
-            Nenhum projeto encontrado. Tente buscar pelo nome ou por uma tecnologia.
+            Nenhum projeto encontrado. Tente buscar pelo nome do projeto.
           </p>
         )}
       </div>
