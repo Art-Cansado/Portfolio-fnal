@@ -97,3 +97,88 @@ html {
   #sobre, #skills, #projetos, #contato { padding: 6rem 1.25rem !important; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Destaques clicáveis da Home e efeito simples para as skills. */
+.home-tech-panel {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(100%, 320px);
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+}
+
+.home-tech-heading {
+  display: block;
+  margin-bottom: 1rem;
+  color: #e63946;
+  font: 500 0.7rem 'JetBrains Mono', monospace;
+  letter-spacing: 0.12em;
+}
+
+.home-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.home-tech-chip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.75rem 0.65rem;
+  border: 1px solid var(--line-subtle);
+  border-radius: 6px;
+  background: var(--panel-alt);
+  color: var(--text);
+  cursor: pointer;
+  font: 500 0.72rem 'JetBrains Mono', monospace;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.home-tech-chip:hover,
+.home-tech-chip:focus-visible {
+  transform: translateY(-2px);
+  border-color: #e63946;
+  color: #e63946;
+}
+
+.home-tech-hint {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font: 0.8rem 'Outfit', sans-serif;
+  line-height: 1.5;
+}
+
+.skill-item {
+  transition: transform 0.2s ease, filter 0.2s ease;
+  transform-origin: center;
+}
+
+.skill-item:hover {
+  transform: scale(1.08);
+  filter: brightness(1.25);
+}
+
+@media (max-width: 760px) {
+  .home-tech-panel {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-width: 420px;
+    margin-top: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-tech-chip,
+  .skill-item {
+    transition: none;
+  }
+}
