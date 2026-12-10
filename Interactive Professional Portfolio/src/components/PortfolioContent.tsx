@@ -290,10 +290,12 @@ function AccentButton({
   children,
   onClick,
   outline,
+  compact,
 }: {
   children: React.ReactNode;
   onClick?: () => void;
   outline?: boolean;
+  compact?: boolean;
 }) {
   const [hovered, setHovered] = useState(false);
 
@@ -305,10 +307,10 @@ function AccentButton({
       style={{
         fontFamily: "'Exo 2', sans-serif",
         fontWeight: 600,
-        fontSize: "0.875rem",
+        fontSize: compact ? "0.8rem" : "0.875rem",
         letterSpacing: "0.05em",
         textTransform: "uppercase",
-        padding: "12px 28px",
+        padding: compact ? "10px 20px" : "12px 28px",
         borderRadius: "6px",
         cursor: "pointer",
         transition: "all 0.25s ease",
@@ -445,9 +447,9 @@ export function HomeSection({ onNav }: { onNav: (s: Section) => void }) {
         </p>
 
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-          <AccentButton onClick={() => onNav("projetos")}>Ver Projetos</AccentButton>
-          <AccentButton onClick={() => onNav("sobre")} outline>
-            Sobre mim
+          <AccentButton onClick={() => onNav("sobre")}>Sobre mim</AccentButton>
+          <AccentButton onClick={() => onNav("projetos")} outline>
+            Ver Projetos
           </AccentButton>
         </div>
 
@@ -505,7 +507,7 @@ export function HomeSection({ onNav }: { onNav: (s: Section) => void }) {
   );
 }
 
-export function SobreSection() {
+export function SobreSection({ onNext }: { onNext: () => void }) {
   return (
     <section
       id="sobre"
@@ -603,6 +605,9 @@ export function SobreSection() {
             Meu objetivo é claro — tornar-me um excelente desenvolvedor Full Stack e, futuramente,
             contribuir em grandes projetos dentro de empresas que movem a indústria de tecnologia.
           </p>
+          <div style={{ marginTop: "2rem" }}>
+            <AccentButton onClick={onNext} compact>Minhas habilidades →</AccentButton>
+          </div>
         </div>
 
         {/* Right */}
@@ -695,7 +700,7 @@ function AboutCard({ icon, title, desc }: { icon: string; title: string; desc: s
   );
 }
 
-export function SkillsSection() {
+export function SkillsSection({ onNext }: { onNext: () => void }) {
   return (
     <section
       id="skills"
@@ -742,7 +747,7 @@ export function SkillsSection() {
         >
           Tecnologias e ferramentas que uso nos meus projetos.
         </p>
-        <div className="mx-auto grid w-full max-w-5xl grid-cols-4 gap-x-3 gap-y-8 sm:grid-cols-5 sm:gap-x-6 md:grid-cols-6 lg:grid-cols-8">
+        <div className="mx-auto grid w-full max-w-4xl grid-cols-3 gap-x-4 gap-y-7 sm:grid-cols-4 lg:grid-cols-6">
           {SKILLS.map((skill) => (
             <div
               key={skill.name}
@@ -798,6 +803,9 @@ export function SkillsSection() {
             </div>
           ))}
         </div>
+        <div style={{ display: "flex", justifyContent: "center", marginTop: "2.5rem" }}>
+          <AccentButton onClick={onNext} compact>Minhas construções →</AccentButton>
+        </div>
       </div>
     </section>
   );
@@ -805,8 +813,10 @@ export function SkillsSection() {
 
 export function ProjetosSection({
   onProjectOpen,
+  onContact,
 }: {
   onProjectOpen: (id: ProjectId) => void;
+  onContact: () => void;
 }) {
   // Guarda o texto digitado para filtrar os projetos na tela.
   const [searchTerm, setSearchTerm] = useState("");
@@ -822,7 +832,7 @@ export function ProjetosSection({
       id="projetos"
       style={{
         minHeight: "100vh",
-        padding: "8rem 2rem",
+        padding: "6rem 2rem 2.5rem",
       }}
     >
       <div style={{ maxWidth: 1200, margin: "0 auto" }}>
@@ -855,7 +865,7 @@ export function ProjetosSection({
             fontFamily: "'Outfit', sans-serif",
             fontSize: "0.95rem",
             color: "var(--muted-dim)",
-            marginBottom: "2rem",
+            marginBottom: "1rem",
             maxWidth: 480,
             lineHeight: 1.7,
           }}
@@ -886,7 +896,7 @@ export function ProjetosSection({
             maxWidth: 420,
             boxSizing: "border-box",
             padding: "0.8rem 1rem",
-            marginBottom: "2rem",
+            marginBottom: "1rem",
             color: "var(--text)",
             background: "var(--panel)",
             border: "1px solid var(--line)",
@@ -901,7 +911,7 @@ export function ProjetosSection({
             fontFamily: "'JetBrains Mono', monospace",
             fontSize: "0.72rem",
             color: "var(--muted-dark)",
-            marginBottom: "1rem",
+            marginBottom: "0.65rem",
           }}
         >
           {filteredProjects.length} {filteredProjects.length === 1 ? "projeto encontrado" : "projetos encontrados"}
@@ -911,8 +921,8 @@ export function ProjetosSection({
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 440px), 1fr))",
-              gap: "1.5rem",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))",
+              gap: "1rem",
             }}
           >
             {filteredProjects.map((project) => (
@@ -938,6 +948,9 @@ export function ProjetosSection({
             Nenhum projeto encontrado. Tente buscar pelo nome do projeto.
           </p>
         )}
+        <div style={{ display: "flex", justifyContent: "center", marginTop: "1.5rem" }}>
+          <AccentButton onClick={onContact} compact>Entre em contato →</AccentButton>
+        </div>
       </div>
     </section>
   );
@@ -967,7 +980,7 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
     >
       <div
         style={{
-          height: 200,
+          height: 108,
           overflow: "hidden",
           position: "relative",
           background: "var(--surface)",
@@ -998,8 +1011,8 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
         <div
           style={{
             position: "absolute",
-            bottom: 16,
-            left: 16,
+            bottom: 10,
+            left: 12,
             display: "flex",
             gap: "0.5rem",
             flexWrap: "wrap",
@@ -1011,20 +1024,20 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
         </div>
       </div>
 
-      <div style={{ padding: "1.5rem" }}>
+      <div style={{ padding: "0.85rem 1rem" }}>
         <div
           style={{
             display: "flex",
             justifyContent: "space-between",
             alignItems: "flex-start",
-            marginBottom: "0.75rem",
+            marginBottom: "0.3rem",
           }}
         >
           <h3
             style={{
               fontFamily: "'Exo 2', sans-serif",
               fontWeight: 800,
-              fontSize: "1.3rem",
+              fontSize: "1.1rem",
               color: "var(--text)",
               letterSpacing: "-0.02em",
             }}
@@ -1045,7 +1058,7 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
         <p
           style={{
             fontFamily: "'Outfit', sans-serif",
-            fontSize: "0.875rem",
+            fontSize: "0.8rem",
             color: "var(--muted-dim)",
             lineHeight: 1.7,
           }}
