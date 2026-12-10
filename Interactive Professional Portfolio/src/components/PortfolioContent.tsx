@@ -1169,33 +1169,6 @@ export function ContatoSection() {
               </div>
             </a>
 
-            <a
-              href="mailto:arthursarges5@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio"
-              aria-label="Enviar e-mail para Arthur"
-              style={{ textDecoration: "none" }}
-            >
-              <div
-                style={{
-                  fontFamily: "'Exo 2', sans-serif",
-                  fontWeight: 600,
-                  fontSize: "0.875rem",
-                  letterSpacing: "0.05em",
-                  textTransform: "uppercase",
-                  padding: "12px 28px",
-                  borderRadius: "6px",
-                  cursor: "pointer",
-                  background: "transparent",
-                  color: "var(--text)",
-                  border: "1px solid var(--line)",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                }}
-              >
-                ✉ E-mail
-              </div>
-            </a>
-
             <button
               type="button"
               onClick={copyEmail}
@@ -1212,9 +1185,12 @@ export function ContatoSection() {
                 background: "transparent",
                 color: "var(--text)",
                 border: "1px solid var(--line)",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
               }}
             >
-              {emailCopied ? "✓ E-mail copiado" : "⧉ Copiar e-mail"}
+              {emailCopied ? "✓ E-mail copiado" : "✉ E-mail"}
             </button>
           </div>
           {emailCopied && (
